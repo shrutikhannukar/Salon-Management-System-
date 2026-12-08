@@ -1,15 +1,18 @@
 const mongoose = require("mongoose");
+require("dotenv").config();
 
 const connectDB = async () => {
+  const uri = process.env.MONGO_URI;
+  if (!uri) {
+    console.error("Set MONGO_URI before starting the backend.");
+    process.exit(1);
+  }
+
   try {
-    // const db = process.env.MONGO_URI;
-    // await mongoose.connect("mongodb+srv://nandini:nandini@cluster0.wixe7rn.mongodb.net/parlour?retryWrites=true&w=majority&appName=Cluster0");
-    await mongoose.connect(
-      "mongodb+srv://shrutikhannukar1020:parlour12345@parlour.k2xnzfr.mongodb.net/beautyParlourAppe"
-    );
+    await mongoose.connect(uri);
     console.log("MongoDB connected...");
   } catch (err) {
-    console.log(err);
+    console.error(`MongoDB connection failed (${err.name}).`);
     process.exit(1);
   }
 };
